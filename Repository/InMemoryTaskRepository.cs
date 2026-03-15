@@ -2,7 +2,7 @@ using TaskTrackerAPI.Models;
 
 namespace TaskTrackerAPI.Repository;
 
-// Реализация репозитория — хранит задачи в памяти (обычный List)
+// Реализация репозитория (обычный List)
 public class InMemoryTaskRepository : ITaskRepository
 {
     private readonly List<BaseTask> _tasks = new();

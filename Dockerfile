@@ -1,11 +1,9 @@
-# =============================================
+
 # Stage 1: BUILD — используем полный SDK образ
-# =============================================
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
 # Копируем .csproj и восстанавливаем зависимости отдельным слоем
-# (Docker кэширует этот слой, если .csproj не изменился — быстрее сборка)
 COPY ["TaskTrackerAPI.csproj", "./"]
 RUN dotnet restore
 
@@ -13,9 +11,8 @@ RUN dotnet restore
 COPY . .
 RUN dotnet publish -c Release -o /app/publish
 
-# =============================================
+
 # Stage 2: RUNTIME — лёгкий образ только для запуска
-# =============================================
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
 WORKDIR /app
 

@@ -5,7 +5,7 @@ public delegate void TaskCompletedEventHandler(BaseTask task);
 
 public abstract class BaseTask
 {
-    // Id и CreatedAt — только init (задаются при создании, изменить нельзя)
+    // Id и CreatedAt - только init (задаются при создании, изменить нельзя)
     public Guid Id { get; init; }
     public DateTime CreatedAt { get; init; }
 
@@ -21,7 +21,7 @@ public abstract class BaseTask
         CreatedAt = DateTime.UtcNow;
     }
 
-    // Метод завершения задачи — триггерит событие
+    // Метод завершения задачи - триггерит событие
     public void CompleteTask()
     {
         if (!IsCompleted)

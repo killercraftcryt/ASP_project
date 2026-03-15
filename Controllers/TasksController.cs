@@ -83,7 +83,7 @@ public class TasksController : ControllerBase
         if (task.IsCompleted)
             return BadRequest(new { Message = "Task is already completed" });
 
-        // Подписываемся и вызываем — событие OnTaskCompleted сработает внутри
+        // Подписываемся и вызываем - событие OnTaskCompleted сработает внутри
         task.OnTaskCompleted += OnTaskCompletedHandler;
         task.CompleteTask();
 

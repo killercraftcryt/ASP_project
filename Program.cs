@@ -6,12 +6,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 
-// Кастомизация Swagger — название, описание, версия
+// Кастомизация Swagger
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "🐛 Task Tracker API",
+        Title = "Task Tracker API",
         Version = "v1",
         Description = """
             ## Микросервис управления задачами
